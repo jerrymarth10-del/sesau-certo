@@ -138,6 +138,7 @@ module.exports = async function handler(req, res) {
       .split('<title>JR Aprova | SESAU + SEMUSA</title>').join('<title>JR Aprova | Área do Aluno</title>')
       .split('🏥 Plataforma temática da saúde • Preparatório SESAU').join('🏥 JR Aprova • SESAU + SEMUSA')
       .split('🏥 JR Aprova • SESAU + SEMUSA • Trilhas por banca').join('🏥 JR Aprova • SESAU + SEMUSA')
+      .split('🏥 JR Aprova • SESAU + SEMUSA').join('🏥 JR Aprova • SESAU + SEMUSA + Médici')
       .split('PLATAFORMA PREMIUM').join('ÁREA DO ALUNO')
       .split('JR Apostilas').join('JR Aprova')
       .split('<h1>Bem-vindo à sua área de estudos</h1>').join('<h1>Preparatório SESAU + SEMUSA</h1>')
