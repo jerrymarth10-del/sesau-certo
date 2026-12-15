@@ -150,8 +150,8 @@ module.exports = async function handler(req, res) {
       .split('Cada bloco reúne aulas, PDFs e quiz por matéria. Em Português e Raciocínio Lógico você também encontra reforços com questões da banca IBGP, sem perder a trilha IDECAN já disponível.').join('Cada bloco reúne conteúdos organizados por disciplina. As trilhas e materiais específicos são apresentados conforme o concurso, a banca e o cargo do aluno.');
 
     // Metadados entregues ao WhatsApp e demais serviços de compartilhamento.
-    const shareTitle = "JR Aprova | Preparatório SESAU e SEMUSA";
-    const shareDescription = "Sua preparação começa aqui! Acesse videoaulas, apostilas em PDF e questões para estudar com foco nos concursos SESAU e SEMUSA.";
+    const shareTitle = "JR Aprova | Preparatório SESAU";
+    const shareDescription = "Sua preparação começa aqui! Acesse videoaulas, apostilas em PDF e questões para estudar com foco no concurso da SESAU.";
     html = html
       .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + shareTitle + '</title>')
       .replace(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi, '')
