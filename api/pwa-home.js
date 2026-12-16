@@ -10,18 +10,20 @@ function page(body){
  const js="<script>(function(){var button=document.getElementById('jr-install-btn'),how=document.getElementById('jr-install-how'),prompt=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(standalone&&button)button.hidden=true;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();prompt=e;});window.addEventListener('appinstalled',function(){prompt=null;if(button)button.hidden=true;});if(button)button.addEventListener('click',async function(){if(prompt){var p=prompt;prompt=null;try{await p.prompt();}catch(e){}return;}if(how){how.hidden=false;how.scrollIntoView({behavior:'smooth',block:'nearest'});}});})();</script>";
  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071923"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JR A Prova"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Meu Aplicativo • JR A Prova</title><style>'+css+'</style></head><body><main>'+body+'</main>'+js+'</body></html>';
 }
-function recovery(){
- return page('<div class="brand">JR A PROVA</div><h1>Confirme sua compra neste aplicativo</h1><div class="card"><p>O aplicativo só abre a área vinculada a uma compra aprovada. Se a sessão expirou, ou o aplicativo foi instalado sem o acesso do navegador, recupere o pagamento com os mesmos dados utilizados na compra.</p><div class="actions"><a class="btn" href="https://semusa-sesau-app.vercel.app/#checkoutCard">Já paguei • SEMUSA</a><a class="btn alt" href="https://apostilas-sesau.vercel.app/#checkoutCard">Já paguei • SESAU</a></div><p class="small">Alunos liberados manualmente podem continuar pela <a style="color:#b9e3ff" href="/">entrada tradicional</a>.</p></div>');
+function recovery(res){
+ res.statusCode=302;
+ res.setHeader('Location','/');
+ return res.end();
 }
 module.exports=async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store, max-age=0');
  res.setHeader('Pragma','no-cache');res.setHeader('Referrer-Policy','no-referrer');
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Content-Type','text/html; charset=utf-8');
  if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).end('Método não permitido.');}
- let session;try{session=sessionFromRequest(req);}catch{return res.status(200).end(recovery());}
+ let session;try{session=sessionFromRequest(req);}catch{return recovery(res);}
  const area=String(session?.purchasedArea||'').trim().toLowerCase(),product=String(session?.purchasedProduct||''),variant=String(session?.purchasedVariant||'');
  const email=String(session?.email||'').trim().toLowerCase();
- if(session?.accessMode!=='payment'||!HEALTH_AREAS.has(area)||!PRODUCTS.has(product)||!/^\S+@\S+\.\S+$/.test(email))return res.status(200).end(recovery());
+ if(session?.accessMode!=='payment'||!HEALTH_AREAS.has(area)||!PRODUCTS.has(product)||!/^\S+@\S+\.\S+$/.test(email))return recovery(res);
  try{
    if(!(await hasEntitlement(email,area,req,product)))return res.status(403).end(page('<div class="brand">JR A PROVA</div><h1>Pagamento não confirmado</h1><p>Não encontramos uma compra aprovada para este cargo. Verifique seu pagamento e recupere o acesso na landing page.</p><a class="btn" href="/api/pwa-home">Tentar novamente</a>'));
    // Renova por até 30 dias apenas depois de verificar novamente o direito no servidor.
