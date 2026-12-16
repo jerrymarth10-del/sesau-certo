@@ -1,4 +1,4 @@
-const CACHE_NAME = "jr-a-prova-pwa-v6-purchased-home";
+const CACHE_NAME = "jr-a-prova-pwa-v7-platform-login";
 const APP_SHELL = [
    "./especificas.html",
   "./manifest.webmanifest",
